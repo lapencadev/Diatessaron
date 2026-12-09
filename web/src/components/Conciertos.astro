@@ -31,17 +31,17 @@ const conciertos = [
   {
     fechaISO: '2026-12-12',
     fechaTexto: 'Sáb 12 de diciembre',
-    hora: '19:00 h',
+    hora: 'Tras la misa de 19h',
     lugar: 'Iglesia de La Alcayna',
     ciudad: 'Molina de Segura',
     entradas: null,
-    cartel: null,
+    cartel: '/images/carteles/cartel-alcayna-121226.jpg',
   },
   {
     fechaISO: '2026-12-18',
     fechaTexto: 'Vie 18 de diciembre',
     hora: '20:00 h',
-    lugar: 'Centro Cultural de Las Balsas',
+    lugar: 'Centro Cultural Las Balsas',
     ciudad: 'Molina de Segura',
     entradas: null,
     cartel: null,
@@ -49,13 +49,23 @@ const conciertos = [
   {
     fechaISO: '2026-12-20',
     fechaTexto: 'Dom 20 de diciembre',
-    hora: 'Tras la misa de 12h',
-    lugar: 'Ermita de Los Valientes',
+    hora: 'Tras la misa de 10:30h',
+    lugar: 'Iglesia de las Mercedes (Los Valientes)',
     ciudad: 'Molina de Segura',
     entradas: null,
     cartel: null,
   },
 ];
+
+// Cartel conjunto de una temporada (p. ej. Navidad). Se ve entre los próximos
+// conciertos y «Conciertos anteriores» hasta el día `hasta` incluido, y luego
+// desaparece solo. Pon `null` cuando no haya ninguno.
+const cartelTemporada = {
+  imagen: '/images/carteles/navidad-2026.jpg',
+  titulo: 'Conciertos de Navidad',
+  texto: 'Os esperamos el 12, 18 y 20 de diciembre',
+  hasta: '2026-12-20',
+};
 
 const fechasJSON = JSON.stringify(conciertos.map(c => ({
   fechaISO: c.fechaISO,
@@ -234,6 +244,29 @@ const fechasJSON = JSON.stringify(conciertos.map(c => ({
       </div>
     </div>
 
+    <!-- Cartel conjunto de temporada (se oculta solo tras la fecha `hasta`) -->
+    {cartelTemporada && (
+      <div id="cartel-temporada" class="hidden mt-12" data-hasta={cartelTemporada.hasta}>
+        <button
+          class="abrir-cartel-btn group mx-auto flex items-center gap-5 sm:gap-6 text-left border border-coro-gold/15 hover:border-coro-gold/40 bg-coro-dark/40 p-3 pr-6 transition-colors"
+          data-cartel={cartelTemporada.imagen}
+          aria-label={`Ver cartel: ${cartelTemporada.titulo}`}
+        >
+          <img
+            src={cartelTemporada.imagen}
+            alt=""
+            class="w-24 h-24 sm:w-28 sm:h-28 object-cover flex-shrink-0"
+            loading="lazy"
+          />
+          <span>
+            <span class="block text-coro-gold text-xs tracking-[0.3em] uppercase mb-1.5">✦ {cartelTemporada.titulo}</span>
+            <span class="block text-coro-light/80 text-lg italic leading-snug" style="font-family: 'Cormorant Garamond', Georgia, serif;">{cartelTemporada.texto}</span>
+            <span class="block mt-2 text-coro-light/55 group-hover:text-coro-gold text-xs tracking-widest uppercase transition-colors">Ver cartel →</span>
+          </span>
+        </button>
+      </div>
+    )}
+
     <!-- Desplegable conciertos pasados -->
     <div id="bloque-pasados" class="hidden mt-10">
       <button
@@ -328,6 +361,13 @@ const fechasJSON = JSON.stringify(conciertos.map(c => ({
     if (!hayProximos) {
       document.getElementById('lista-proximos')?.classList.add('hidden');
       document.getElementById('sin-conciertos')?.classList.remove('hidden');
+    }
+
+    // ── Cartel de temporada: visible hasta su fecha `hasta` incluida ──
+    const cartelTemp = document.getElementById('cartel-temporada');
+    if (cartelTemp) {
+      const [ty, tm, td] = cartelTemp.dataset.hasta.split('-').map(Number);
+      if (new Date(ty, tm - 1, td) >= today) cartelTemp.classList.remove('hidden');
     }
 
     if (hayPasados) {
