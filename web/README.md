@@ -38,6 +38,8 @@ const conciertos = [
 
 Para añadir un cartel: copia el archivo a `public/images/carteles/` y actualiza el campo `cartel`.
 
+**Cartel conjunto de temporada** (por ejemplo, uno para todos los conciertos de Navidad): en el mismo archivo, rellena `cartelTemporada` con `imagen`, `titulo`, `texto` y `hasta` (último día en que se ve, `AAAA-MM-DD`). Sale como tarjeta entre los próximos conciertos y «Conciertos anteriores», y desaparece sola al pasar esa fecha. Si no hay ninguno, ponlo a `null`. En Navidad, el aviso de la portada (`Hero.astro`) también tiene un botón «Ver cartel» que abre esa imagen.
+
 ---
 
 ### Historial de programas · `src/components/Timeline.astro`
