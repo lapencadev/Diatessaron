@@ -52,12 +52,13 @@ const cuerdas: { src: string; label: string }[] = [
         <div class="grid grid-cols-2 gap-px bg-coro-gold/10">
           {[
             { num: '15', unit: 'años', label: 'de trayectoria' },
-            { num: '30', unit: 'voces', label: 'en la plantilla' },
+            { antes: 'más de', num: '30', unit: 'voces', label: 'en la plantilla' },
             { num: '9', unit: 'premios', label: 'en certámenes nacionales' },
             { num: '2010', unit: '', label: 'Fundación del coro' },
           ].map(s => (
             <div class="bg-coro-dark p-7 hover:bg-white/[0.025] transition-colors duration-300">
-              <div class="flex items-baseline gap-1.5 mb-1">
+              <div class="flex flex-wrap items-baseline gap-x-1.5 mb-1">
+                {s.antes && <span class="whitespace-nowrap text-coro-gold/60 text-sm tracking-wider uppercase">{s.antes}</span>}
                 <span class="font-serif text-4xl text-coro-gold font-light">{s.num}</span>
                 {s.unit && <span class="text-coro-gold/60 text-sm tracking-wider uppercase">{s.unit}</span>}
               </div>
