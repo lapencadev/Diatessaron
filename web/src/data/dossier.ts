@@ -32,7 +32,7 @@ export const cifras: { antes?: string; num: string; label: string }[] = [
   { num: '2010', label: 'Año de fundación' },
   { antes: 'más de', num: '30', label: 'Voces en la plantilla' },
   { num: '14', label: 'Programas temáticos' },
-  { num: '+89', label: 'Actuaciones' },
+  { num: '+90', label: 'Actuaciones' },
   { num: '9', label: 'Premios en certámenes' },
 ];
 
