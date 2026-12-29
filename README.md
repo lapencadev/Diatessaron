@@ -15,7 +15,7 @@ Dirigido por **Tomeu Quetgles-Roca**, el coro lleva años ofreciendo programas c
 - Historial de programas desde los inicios
 - Galería de fotos y vídeos de actuaciones
 - Formulario de contacto para contrataciones, consultas o para unirte al coro
-- Dossier de presentación del coro (página `/dossier` + PDF descargable) para programadores y organizadores
+- Dossier de presentación del coro (página `/dossier` + PDF descargable) para organizadores de conciertos y prensa
 
 ---
 

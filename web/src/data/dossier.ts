@@ -37,6 +37,7 @@ export const cifras: { antes?: string; num: string; label: string }[] = [
 ];
 
 // ── TEXTOS DEL CORO ──────────────────────────────────────────────────────────
+// «Italia» y la fecha de entrada en FECOREM salen del dossier «Timor et Dolor» corregido (29/12/2026).
 // Texto tal cual lo redactaron Mayte y el coro (versión del email del 30/09/2026).
 // Solo se han corregido erratas: "ahir" → "ahora", "las particulares" →
 // "las particularidades" y "Castilla la Mancha" → "Castilla-La Mancha".
@@ -56,7 +57,7 @@ export const reinterpretar = [
   `Así que, aunque montan sus conciertos principalmente incorporando nuevas piezas al repertorio, siempre que la temática lo permita intentan también recuperar alguna obra destacada de conciertos pasados, y trabajar la idea de que, en la música, o mejor dicho "en la buena música", se puede bucear sin fin y nunca dejar de disfrutar y de aprender.`,
 ];
 
-export const trayectoria = `Además de sus numerosas actuaciones por toda la Región de Murcia, ha llevado sus voces a otras comunidades como Cataluña, Castilla-La Mancha, Aragón, Comunidad Valenciana y Baleares (puntualmente incluso al extranjero), incluyendo su participación en diversos concursos corales a nivel nacional (experiencia que ahora mismo tienen aparcada aunque no descartan volver a entrar en el circuito), donde ha obtenido varios galardones:`;
+export const trayectoria = `Además de sus numerosas actuaciones por toda la Región de Murcia, ha llevado sus voces a otras comunidades como Cataluña, Castilla-La Mancha, Aragón, Comunidad Valenciana y Baleares (puntualmente incluso al extranjero -Italia-), incluyendo su participación en diversos concursos corales a nivel nacional (experiencia que ahora mismo tienen aparcada aunque no descartan volver a entrar en el circuito), donde ha obtenido varios galardones:`;
 
 // Premios del original, uno por línea y con el año aparte (así cada viñeta se lee sola).
 // Solo se han movido palabras de sitio: el año va delante y se quitan los "y" y ";" de enlace.
@@ -72,9 +73,9 @@ export const premios = [
   { año: '2022', texto: 'Segundo Premio en el XXVI Certamen Internacional de Villancicos de Molina de Segura (tras el parón por la pandemia)' },
 ];
 
-// Del currículum del coro en el dossier «Timor et Dolor» (dic. 2026), tal cual.
+// Del currículum del coro en el dossier «Timor et Dolor» (versión corregida de Mayte, 29/12/2026), tal cual.
 // Solo se ha corregido la errata "ORSM" → "OSRM".
-export const estreno = `Recientemente, el Coro Diatessaron ha participado en el estreno de la Pasión según San Juan de Juan Miguel Murani, junto a Vox Musicalis y a la OSRM (en febrero de 2026).`;
+export const estreno = `Recientemente, el Coro Diatessaron ha participado en el estreno de la Pasión según San Juan de Juan Miguel Murani, junto a Vox Musicalis y a la OSRM (en febrero de 2026). Uno de sus próximos proyectos será el estreno en Yecla del Réquiem de Diego Corraliza, junto con las mismas agrupaciones. Y también preparan, ya en solitario, un programa sobre los más destacados compositores murcianos o relacionados con la Región.`;
 
 export const cierre = `Recientemente ha celebrado el 15º aniversario de su primer concierto (la situación mundial en 2020 no permitía celebrar la década), reuniendo para ello a los actuales cantantes con antiguos miembros que se han desplazado de diversos puntos de la geografía nacional e incluso del extranjero, simplemente para aprovechar la oportunidad de ese reencuentro. Y es que Diatessaron no ofrece solo una interesante opción dentro del mundo coral, sino que es también una agrupación de personas que comparten emociones, que se divierten juntos (tanto haciendo música como en aspectos más puramente sociales), que no busca la confrontación ni entra en ideologías ni destaca diferencias de opinión. Que se reúne por amor a la música... y disfruta de esa forma de conexión especial.`;
 
@@ -118,7 +119,7 @@ export const contacto = {
   instagram: { url: 'https://www.instagram.com/corodiatessaron', label: '@corodiatessaron' },
   facebook: { url: 'https://www.facebook.com/CoroDiatessaron', label: 'CoroDiatessaron' },
   sede: 'Molina de Segura (Murcia)',
-  federacion: 'Miembro de la Federación de Coros de la Región de Murcia (FECOREM)',
+  federacion: 'Desde septiembre de 2012, miembro de la Federación de Coros de la Región de Murcia (FECOREM)',
 };
 
 // ── Utilidades ───────────────────────────────────────────────────────────────

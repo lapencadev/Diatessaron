@@ -159,9 +159,9 @@ El texto descriptivo del coro está escrito directamente en el HTML del componen
 
 ### Dossier del coro · `src/data/dossier.ts`
 
-El dossier de presentación (para ayuntamientos, programadores, certámenes…) existe en dos formatos que comparten **el mismo texto**:
+El dossier de presentación (para ayuntamientos, organizadores de conciertos, certámenes, prensa…) existe en dos formatos que comparten **el mismo texto**:
 
-- **Página web** → `corodiatessaron.es/dossier` («Dossier para programadores y prensa», enlazada desde el pie de página).
+- **Página web** → `corodiatessaron.es/dossier` («Dossier del coro», enlazada desde el menú, la sección de contacto y el pie de página).
 - **PDF descargable** → `public/dossier-coro-diatessaron.pdf` (6 páginas A4, se genera desde `/dossier/imprimir`).
 
 Todos los textos, premios, cifras, fotos y la bio del director se editan **solo** en `src/data/dossier.ts`:
