@@ -1,0 +1,226 @@
+---
+// Dossier en formato A4, pensado para convertirse en PDF.
+// No se enlaza desde la web: se usa con `npm run dossier:pdf`, que genera
+// public/dossier-coro-diatessaron.pdf. También sirve "Imprimir → Guardar como PDF"
+// desde el navegador (márgenes "Ninguno" y "Gráficos de fondo" activado).
+// Los textos se editan en src/data/dossier.ts — no aquí.
+import Layout from '../../layouts/Layout.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import {
+  fotos, cifras, presentacion, tematica, programas, reinterpretar,
+  trayectoria, premios, estreno, cierre, director, contacto, conPendientes,
+} from '../../data/dossier';
+
+const hoy = new Date();
+const curso = hoy.getMonth() >= 8
+  ? `${hoy.getFullYear()}-${hoy.getFullYear() + 1}`
+  : `${hoy.getFullYear() - 1}-${hoy.getFullYear()}`;
+const totalPaginas = 6;
+---
+
+<Layout title="Dossier (A4) · Coro Diatessaron" path="/dossier/imprimir/" noindex>
+  <div class="dossier-a4">
+
+    <!-- 1 · Portada -->
+    <section class="pagina oscura portada">
+      <img class="portada-foto" src={fotos.portada.src} alt={fotos.portada.alt} />
+      <div class="portada-velo"></div>
+      <div class="portada-texto">
+        <img src="/logo.png" alt="Coro Diatessaron" class="portada-logo" />
+        <p class="antetitulo">Dossier del coro</p>
+        <h1><span>Coro</span> <span class="oro">Diatessaron</span></h1>
+        <p class="portada-dir">Dirección: <span class="oro">{director.nombre}</span></p>
+        <p class="portada-pie">{contacto.sede} · Curso {curso}</p>
+      </div>
+    </section>
+
+    <!-- 2 · El coro -->
+    <section class="pagina">
+      <p class="cabecera">Coro Diatessaron · Dossier</p>
+      <h2>El coro</h2>
+      <div class="filete"></div>
+      <div class="texto">
+        {presentacion.map(p => <p set:html={conPendientes(p)} />)}
+      </div>
+      <div class="cifras">
+        {cifras.map(c => (
+          <div><p class="cifra">{c.antes && <small>{c.antes} </small>}<Fragment set:html={conPendientes(c.num)} /></p><p class="cifra-label">{c.label}</p></div>
+        ))}
+      </div>
+      <img class="foto-ancha" src={fotos.grupo.src} alt={fotos.grupo.alt} />
+      <p class="folio">2 / {totalPaginas}</p>
+    </section>
+
+    <!-- 3 · Programas -->
+    <section class="pagina">
+      <p class="cabecera">Coro Diatessaron · Dossier</p>
+      <h2>Sus programas</h2>
+      <div class="filete"></div>
+      <div class="texto"><p set:html={conPendientes(tematica)} /></div>
+      <ol class="programas">
+        {programas.map(p => (
+          <li><span class="programa-año">{p.año}</span><span class="programa-titulo">{p.titulo}</span></li>
+        ))}
+      </ol>
+      <img class="foto-ancha concierto" src={fotos.concierto.src} alt={fotos.concierto.alt} />
+      <p class="folio">3 / {totalPaginas}</p>
+    </section>
+
+    <!-- 4 · Reinterpretar + trayectoria y premios -->
+    <section class="pagina">
+      <p class="cabecera">Coro Diatessaron · Dossier</p>
+      <div class="texto">
+        {reinterpretar.map(p => <p set:html={conPendientes(p)} />)}
+      </div>
+      <h2 class="separado">Trayectoria y premios</h2>
+      <div class="filete"></div>
+      <div class="texto"><p set:html={conPendientes(trayectoria)} /></div>
+      <ul class="premios">
+        {premios.map(p => <li><span class="premio-año">{p.año}</span><span>{p.texto}</span></li>)}
+      </ul>
+      <div class="texto estreno"><p set:html={conPendientes(estreno)} /></div>
+      <p class="folio">4 / {totalPaginas}</p>
+    </section>
+
+    <!-- 5 · El grupo humano -->
+    <section class="pagina grupo">
+      <p class="cabecera">Coro Diatessaron · Dossier</p>
+      <img class="foto-ancha" src={fotos.aniversario.src} alt={fotos.aniversario.alt} />
+      <h2>El grupo humano</h2>
+      <div class="filete"></div>
+      <div class="texto"><p set:html={conPendientes(cierre)} /></div>
+      <p class="folio">5 / {totalPaginas}</p>
+    </section>
+
+    <!-- 6 · Director + contacto -->
+    <section class="pagina oscura contra">
+      <p class="cabecera oro">Coro Diatessaron · Dossier</p>
+      <p class="antetitulo">El director</p>
+      <h2>{director.nombre}</h2>
+      <div class="filete"></div>
+      <div class="director">
+        {director.foto
+          ? <img src={director.foto.src} alt={director.foto.alt} class="director-foto" />
+          : <Pendiente tipo="foto" texto="Aquí iría una foto del director" detalle="Retrato vertical en buena resolución" class="director-foto" />}
+        <div class="texto">
+          {director.bio
+            ? director.bio.map(p => <p set:html={conPendientes(p)} />)
+            : <Pendiente texto="Aquí iría la biografía del director" class="alto" />}
+        </div>
+      </div>
+      <div class="contacto">
+        <div>
+          <p class="antetitulo">Contacto y contratación</p>
+          <p class="contacto-mail">{contacto.email}</p>
+          <p>{contacto.web}</p>
+          <p>Instagram {contacto.instagram.label} · Facebook {contacto.facebook.label}</p>
+          <p class="federacion">{contacto.federacion}</p>
+        </div>
+        <div class="qr">
+          <img src="/images/dossier/qr-web.svg" alt={`Código QR a ${contacto.web}`} />
+          <p>Conócenos en la web</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>
+
+<style is:global>
+  @page { size: A4; margin: 0; }
+
+  /* Vista previa en pantalla: páginas sobre fondo gris */
+  body:has(.dossier-a4) { background: #3a3a3a; }
+  .dossier-a4 { padding: 12mm 0; display: flex; flex-direction: column; align-items: center; gap: 10mm; }
+  #back-to-top { display: none !important; }
+
+  .dossier-a4 .pagina {
+    --oro: #C9A84C;
+    --oro-texto: #8C6E22;   /* dorado oscuro legible sobre crema */
+    --tinta: #1E1C18;
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 18mm 20mm 20mm;
+    overflow: hidden;
+    background: #F5F0E8;
+    color: var(--tinta);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.6;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    page-break-after: always;
+    break-after: page;
+  }
+  .dossier-a4 .pagina.oscura { background: #0D0D0D; color: #F5F0E8; }
+
+  .dossier-a4 h1, .dossier-a4 h2, .dossier-a4 h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; }
+  .dossier-a4 h2 { font-size: 30pt; line-height: 1.1; color: var(--oro-texto); }
+  .dossier-a4 .oscura h2 { color: var(--oro); }
+  .dossier-a4 .oro { color: var(--oro); }
+  .dossier-a4 .filete { width: 22mm; height: 1px; background: var(--oro); margin: 4mm 0 7mm; }
+  .dossier-a4 .cabecera { font-size: 7pt; letter-spacing: 0.3em; text-transform: uppercase; color: var(--oro-texto); opacity: 0.8; margin-bottom: 8mm; }
+  .dossier-a4 .folio { position: absolute; bottom: 10mm; right: 20mm; font-size: 7pt; letter-spacing: 0.2em; color: var(--oro-texto); }
+  .dossier-a4 .antetitulo { font-size: 7.5pt; letter-spacing: 0.35em; text-transform: uppercase; color: var(--oro); margin-bottom: 3mm; }
+  .dossier-a4 .antetitulo.oscuro { color: var(--oro-texto); }
+  .dossier-a4 .texto p { margin-bottom: 3.5mm; text-align: justify; hyphens: auto; }
+  .dossier-a4 .texto strong { font-weight: 600; }
+  .dossier-a4 .entradilla { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14pt; line-height: 1.35; margin-bottom: 5mm; }
+  .dossier-a4 .foto-ancha { width: 100%; height: 80mm; object-fit: cover; }
+  .dossier-a4 .foto-ancha.concierto { height: 68mm; object-position: center 65%; }
+  .dossier-a4 mark.pendiente { color: var(--oro-texto); }
+
+  /* Portada */
+  .portada { padding: 0 !important; }
+  .portada-foto { position: absolute; inset: 0 0 38% 0; width: 100%; height: 62%; object-fit: cover; object-position: center 30%; }
+  .portada-velo { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(13,13,13,0.15) 0%, rgba(13,13,13,0.1) 35%, #0D0D0D 62%); }
+  .portada-texto { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; }
+  .portada-logo { width: 55mm; margin-bottom: 12mm; }
+  .portada h1 { font-size: 58pt; line-height: 1; margin-bottom: 6mm; }
+  .portada-dir { margin-top: 6mm; font-size: 10pt; letter-spacing: 0.08em; }
+  .portada-pie { margin-top: 14mm; padding-top: 4mm; border-top: 1px solid rgba(201,168,76,0.3); font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.6; }
+
+  /* Cifras */
+  .cifras { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(140,110,34,0.3); border-bottom: 1px solid rgba(140,110,34,0.3); margin: 5mm 0 7mm; }
+  .cifras > div { text-align: center; padding: 3.5mm 1mm; }
+  .cifra { font-family: 'Cormorant Garamond', serif; font-size: 22pt; line-height: 1.1; color: var(--oro-texto); }
+  .cifra small { font-size: 11pt; }
+  .cifra-label { font-size: 6.5pt; letter-spacing: 0.05em; opacity: 0.75; line-height: 1.3; }
+
+  /* Programas (lista tipográfica en dos columnas) */
+  .programas { columns: 2; column-gap: 12mm; margin: 2mm 0 7mm; border-top: 1px solid rgba(140,110,34,0.3); padding-top: 1mm; }
+  .programas li { display: flex; align-items: baseline; gap: 5mm; padding: 1.6mm 0; border-bottom: 1px solid rgba(140,110,34,0.18); break-inside: avoid; }
+  .programa-año { font-size: 7.5pt; letter-spacing: 0.2em; color: var(--oro-texto); width: 10mm; flex-shrink: 0; }
+  .programa-titulo { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13pt; line-height: 1.2; }
+
+  /* Premios */
+  .dossier-a4 h2.separado { margin-top: 8mm; }
+  .premios li { display: flex; gap: 3mm; padding: 1.2mm 0; }
+  .premio-año { color: var(--oro-texto); font-size: 8pt; letter-spacing: 0.15em; width: 10mm; flex-shrink: 0; }
+
+  .estreno { margin-top: 6mm; }
+
+  /* Director */
+  .director { margin-bottom: 6mm; display: flow-root; }
+  .dossier-a4 .director-foto { float: left; width: 52mm; aspect-ratio: 4 / 5; object-fit: cover; margin: 1mm 7mm 3mm 0; }
+  .director .texto p { font-size: 9pt; line-height: 1.55; margin-bottom: 2.6mm; }
+  .dossier-a4 .pendiente-box { color: var(--oro-texto); border-color: rgba(140,110,34,0.6); }
+  .dossier-a4 .pendiente-box.alto { min-height: 75mm; }
+
+  /* Contraportada */
+  .grupo .foto-ancha { height: auto; margin-bottom: 8mm; }  /* foto entera: el rótulo del 15º aniversario no se corta */
+  .contra .texto { opacity: 0.85; }
+  .contacto { position: absolute; left: 20mm; right: 20mm; bottom: 16mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-top: 6mm; border-top: 1px solid rgba(201,168,76,0.3); font-size: 9pt; }
+  .contacto-mail { font-family: 'Cormorant Garamond', serif; font-size: 16pt; color: var(--oro); }
+  .contacto .federacion { font-size: 7pt; opacity: 0.55; margin-top: 2mm; }
+  .qr { text-align: center; }
+  .qr img { width: 26mm; height: 26mm; background: #F5F0E8; padding: 2mm; }
+  .qr p { font-size: 6.5pt; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 1.5mm; opacity: 0.7; }
+
+  @media print {
+    body:has(.dossier-a4) { background: none; }
+    .dossier-a4 { padding: 0; gap: 0; }
+    .dossier-a4 .pagina { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>

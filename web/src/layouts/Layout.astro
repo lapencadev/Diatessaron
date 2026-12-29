@@ -4,11 +4,15 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  path?: string;      // ruta de la página, p. ej. '/dossier/' (para og:url)
+  noindex?: boolean;  // true = que Google no la indexe (bocetos, versión imprimible)
 }
 
 const {
   title = 'Coro Diatessaron | Molina de Segura',
   description = 'Grupo de cantantes con amplia experiencia coral dirigido por Tomeu Quetgles-Roca. Molina de Segura, Murcia.',
+  path = '/',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -18,8 +22,9 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://corodiatessaron.es/" />
+    <meta property="og:url" content={`https://corodiatessaron.es${path}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://corodiatessaron.es/images/rrss.jpg" />

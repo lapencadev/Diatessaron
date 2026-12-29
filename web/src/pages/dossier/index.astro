@@ -1,0 +1,168 @@
+---
+// Dossier de presentación del coro (versión web).
+// Los textos se editan en src/data/dossier.ts — no aquí.
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import {
+  PDF_DOSSIER, fotos, cifras, presentacion, tematica, programas, reinterpretar,
+  trayectoria, premios, estreno, cierre, director, contacto, conPendientes, pendientes,
+} from '../../data/dossier';
+---
+
+<Layout
+  title="Dossier del coro · Coro Diatessaron"
+  description="Dossier de presentación del Coro Diatessaron: trayectoria, programas temáticos, premios y biografía del director."
+  path="/dossier/"
+  noindex={pendientes > 0}
+>
+  <!-- Cabecera sencilla -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-coro-dark/90 backdrop-blur border-b border-coro-gold/10">
+    <div class="max-w-6xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="/" aria-label="Volver a la web del Coro Diatessaron">
+        <img src="/logo.png" alt="Coro Diatessaron" class="h-10 md:h-12 w-auto" />
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="/" class="hidden sm:inline text-xs tracking-widest uppercase text-coro-light/70 hover:text-coro-gold transition-colors">← Volver a la web</a>
+        <a href={PDF_DOSSIER} download class="btn-primary !px-4 !py-2.5">Descargar PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="relative min-h-[80vh] flex items-end overflow-hidden">
+      <img src={fotos.portada.src} alt={fotos.portada.alt} class="absolute inset-0 w-full h-full object-cover" style="object-position: center 30%;" />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(13,13,13,0.55) 0%, rgba(13,13,13,0.2) 40%, rgba(13,13,13,0.95) 100%);" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 pb-16 pt-32">
+        <p class="text-coro-gold text-xs tracking-[0.4em] uppercase mb-4">Dossier del coro · para organizar conciertos y para prensa</p>
+        <h1 class="font-serif font-light leading-none text-6xl md:text-8xl">
+          <span class="text-coro-light">Coro</span> <span class="text-coro-gold">Diatessaron</span>
+        </h1>
+        <p class="mt-6 font-serif italic text-xl md:text-2xl text-coro-light/85">
+          {contacto.sede} · Dirección: <span class="text-coro-gold not-italic">{director.nombre}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Cifras -->
+    <section class="px-4 bg-coro-dark">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-px bg-coro-gold/10 border-y border-coro-gold/10">
+        {cifras.map(c => (
+          <div class="bg-coro-dark p-6 text-center last:col-span-2 md:last:col-span-1">
+            <p class="font-serif text-4xl text-coro-gold font-light">{c.antes && <span class="text-lg">{c.antes} </span>}<Fragment set:html={conPendientes(c.num)} /></p>
+            <p class="text-coro-light/60 text-xs tracking-wide mt-1">{c.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- El coro -->
+    <section class="py-24 px-4 bg-coro-dark">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-12 items-start">
+        <div class="md:col-span-3">
+          <h2 class="section-title">El coro</h2>
+          <div class="section-divider !mb-10"></div>
+          <div class="space-y-5 text-coro-light/75 leading-relaxed text-[1.05rem]">
+            {presentacion.map(p => <p set:html={conPendientes(p)} />)}
+          </div>
+        </div>
+        <figure class="md:col-span-2 md:mt-24">
+          <img src={fotos.grupo.src} alt={fotos.grupo.alt} loading="lazy" class="w-full aspect-[4/3] object-cover" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Programas -->
+    <section class="py-24 px-4 bg-coro-gray">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="section-title">Sus programas</h2>
+        <div class="section-divider !mb-10"></div>
+        <div class="grid md:grid-cols-5 gap-12 items-start">
+          <div class="md:col-span-3 space-y-5 text-coro-light/75 leading-relaxed">
+            <p set:html={conPendientes(tematica)} />
+            {reinterpretar.map(p => <p set:html={conPendientes(p)} />)}
+          </div>
+          <ol class="md:col-span-2 border-t border-coro-gold/15" aria-label="Programas del coro por año">
+            {programas.map(p => (
+              <li class="flex items-baseline gap-5 py-2.5 border-b border-coro-gold/10">
+                <span class="text-coro-gold text-xs tracking-widest w-10 flex-shrink-0">{p.año}</span>
+                <span class="font-serif italic text-xl text-coro-light">{p.titulo}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria y premios -->
+    <section class="py-24 px-4 bg-coro-dark">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="section-title">Trayectoria y premios</h2>
+        <div class="section-divider !mb-10"></div>
+        <p class="text-coro-light/75 leading-relaxed max-w-3xl mb-8" set:html={conPendientes(trayectoria)} />
+        <ul class="max-w-3xl space-y-2 text-coro-light/85 leading-relaxed">
+          {premios.map(p => (
+            <li class="flex items-baseline gap-5 py-1"><span class="text-coro-gold text-sm tracking-widest w-10 flex-shrink-0">{p.año}</span><span>{p.texto}</span></li>
+          ))}
+        </ul>
+        <p class="text-coro-light/75 leading-relaxed max-w-3xl mt-8" set:html={conPendientes(estreno)} />
+        <p class="mt-10 text-sm text-coro-light/55">
+          Consulta todos los detalles en nuestro <a href="/#historial" class="text-coro-gold hover:underline">historial completo</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- El grupo humano -->
+    <section class="py-24 px-4 bg-coro-gray">
+      <div class="max-w-6xl mx-auto">
+        <img src={fotos.aniversario.src} alt={fotos.aniversario.alt} loading="lazy" class="w-full h-auto mb-16" />
+        <div class="max-w-3xl">
+          <h2 class="section-title">El grupo humano</h2>
+          <div class="section-divider !mb-8"></div>
+          <p class="text-coro-light/75 leading-relaxed" set:html={conPendientes(cierre)} />
+        </div>
+      </div>
+    </section>
+
+    <!-- El director -->
+    <section class="py-24 px-4 bg-coro-dark">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-12 items-start">
+        {director.foto
+          ? <img src={director.foto.src} alt={director.foto.alt} loading="lazy" class="w-full max-w-[16rem] aspect-[4/5] object-cover" />
+          : <Pendiente tipo="foto" texto="Aquí iría una foto del director" detalle="Retrato vertical en buena resolución (mín. 1200 px de alto)" />}
+        <div class="md:col-span-2">
+          <p class="text-coro-gold text-xs tracking-widest uppercase">El director</p>
+          <h2 class="section-title mt-2">{director.nombre}</h2>
+          <div class="section-divider !mb-8"></div>
+          {director.bio
+            ? <div class="space-y-5 text-coro-light/75 leading-relaxed">{director.bio.map(p => <p set:html={conPendientes(p)} />)}</div>
+            : <Pendiente texto="Aquí iría la biografía del director" class="min-h-[14rem]" />}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto / CTA -->
+    <section class="py-24 px-4 bg-coro-gray text-center">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="section-title">¿Hablamos?</h2>
+        <p class="text-coro-light/70 leading-relaxed mb-10">
+          Si organizas un ciclo, un encuentro o una temporada de conciertos y quieres contar con nosotros,
+          escríbenos. Y si quieres seguirnos de cerca, te esperamos en redes.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+          <a href="/#contacto" class="btn-primary">Contactar con el coro</a>
+          <a href={PDF_DOSSIER} download class="btn-outline">Descargar dossier (PDF)</a>
+        </div>
+        <p class="text-sm text-coro-light/60 space-x-4">
+          <a href={`mailto:${contacto.email}`} class="hover:text-coro-gold">{contacto.email}</a>
+          <a href={contacto.instagram.url} target="_blank" rel="noopener" class="hover:text-coro-gold">Instagram</a>
+          <a href={contacto.facebook.url} target="_blank" rel="noopener" class="hover:text-coro-gold">Facebook</a>
+        </p>
+        <p class="text-xs text-coro-light/60 mt-6">{contacto.federacion}</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

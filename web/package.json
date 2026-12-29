@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "dossier:pdf": "astro build && node scripts/generar-dossier-pdf.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -16,6 +17,7 @@
     "@rollup/rollup-linux-arm64-gnu": "^4.60.3"
   },
   "devDependencies": {
-    "autoprefixer": "^10.6.1"
+    "autoprefixer": "^10.6.1",
+    "playwright-core": "^1.64.1"
   }
 }

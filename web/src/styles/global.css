@@ -121,3 +121,33 @@ textarea:focus-visible {
 .swiper-button-prev::after {
   font-size: 1.2rem !important;
 }
+
+/* ── Contenido pendiente (bocetos del dossier) ─────────────────────────── */
+mark.pendiente {
+  background: rgba(201, 168, 76, 0.18);
+  color: #C9A84C;
+  border-bottom: 1px dashed #C9A84C;
+  padding: 0 0.25em;
+  font-style: normal;
+}
+
+.pendiente-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 1.5rem;
+  border: 1.5px dashed rgba(201, 168, 76, 0.55);
+  background: repeating-linear-gradient(135deg, rgba(201, 168, 76, 0.04) 0 12px, transparent 12px 24px);
+  color: #C9A84C;
+}
+.pendiente-foto { aspect-ratio: 4 / 5; }
+.pendiente-icono { font-size: 1.6rem; line-height: 1; opacity: 0.7; }
+.pendiente-titulo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+.pendiente-detalle { font-size: 0.75rem; opacity: 0.75; max-width: 28ch; }

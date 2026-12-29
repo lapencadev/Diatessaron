@@ -1,0 +1,18 @@
+---
+// Recuadro de "contenido pendiente" para bocetos: marca de forma visible
+// dónde falta una foto o un texto. Desaparece al rellenar el dato en
+// src/data/dossier.ts.
+interface Props {
+  texto: string;             // qué iría aquí
+  detalle?: string;          // pista opcional de qué necesitamos
+  tipo?: 'foto' | 'texto';
+  class?: string;
+}
+const { texto, detalle, tipo = 'texto', class: clase = '' } = Astro.props;
+---
+
+<div class:list={['pendiente-box', `pendiente-${tipo}`, clase]} role="note">
+  <span class="pendiente-icono" aria-hidden="true">{tipo === 'foto' ? '◻' : '✎'}</span>
+  <p class="pendiente-titulo">{texto}</p>
+  {detalle && <p class="pendiente-detalle">{detalle}</p>}
+</div>

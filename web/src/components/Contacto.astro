@@ -17,6 +17,14 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
       Escríbenos y te responderemos lo antes posible.
     </p>
 
+    <!-- Acceso al dossier: para quien quiera organizar un concierto con nosotros o escribir sobre el coro -->
+    <div class="mb-10 p-5 border border-coro-gold/25 rounded-sm flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
+      <p class="text-coro-light/75 text-sm leading-relaxed">
+        ¿Organizas conciertos o escribes sobre música? En nuestro dossier tienes quiénes somos, nuestros programas, premios y contacto.
+      </p>
+      <a href="/dossier/" class="btn-outline whitespace-nowrap self-start sm:self-auto">Ver el dossier</a>
+    </div>
+
     <!-- Netlify Forms: el atributo "netlify" lo detecta Netlify automáticamente en el build -->
     <form
       name="contacto"

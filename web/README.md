@@ -157,6 +157,32 @@ El texto descriptivo del coro está escrito directamente en el HTML del componen
 
 ---
 
+### Dossier del coro · `src/data/dossier.ts`
+
+El dossier de presentación (para ayuntamientos, organizadores de conciertos, certámenes, prensa…) existe en dos formatos que comparten **el mismo texto**:
+
+- **Página web** → `corodiatessaron.es/dossier` («Dossier del coro», enlazada desde el menú, la sección de contacto y el pie de página).
+- **PDF descargable** → `public/dossier-coro-diatessaron.pdf` (6 páginas A4, se genera desde `/dossier/imprimir`).
+
+Todos los textos, premios, cifras, fotos y la bio del director se editan **solo** en `src/data/dossier.ts`:
+
+- `[[texto]]` = **dato pendiente**: se ve resaltado en dorado en la web y en el PDF. Al poner el dato real, quita los corchetes.
+- Campos a `null` (como `director.foto`) muestran un recuadro «Aquí iría…». Al rellenarlos, desaparece solo.
+- Mientras quede algo pendiente, la página `/dossier` lleva `noindex` (Google no la muestra).
+
+**Regenerar el PDF** después de cualquier cambio (necesita Google Chrome instalado):
+
+```bash
+cd web
+npm run dossier:pdf
+```
+
+Después, haz commit del PDF junto con los cambios. Alternativa manual: abrir `/dossier/imprimir` en Chrome → Imprimir → Guardar como PDF (márgenes «Ninguno», activar «Gráficos de fondo»).
+
+El código QR de la contraportada (`public/images/dossier/qr-web.svg`) apunta a `https://corodiatessaron.es`.
+
+---
+
 ### Formulario de contacto · `src/components/Contacto.astro`
 
 Cada envío hace dos cosas: se guarda en **Netlify → Forms** y dispara una notificación por email vía **EmailJS**.
@@ -194,17 +220,24 @@ web/
 ├── public/
 │   ├── favicon.svg
 │   ├── logo.png
+│   ├── dossier-coro-diatessaron.pdf  ← dossier en PDF (generado, ver «Dossier»)
 │   └── images/
 │       ├── galeria/        ← fotos de la galería
 │       ├── carteles/       ← carteles de conciertos
 │       ├── cuerdas/        ← fotos por cuerda (Sobre nosotros)
+│       ├── dossier/        ← recursos del dossier (QR, foto del director…)
 │       └── rrss.jpg        ← imagen Open Graph / redes sociales
 └── src/
     ├── components/         ← un archivo por sección
+    ├── data/
+    │   └── dossier.ts      ← textos del dossier (web + PDF)
     ├── layouts/
     │   └── Layout.astro    ← HTML base, SEO, fuentes, Open Graph
     ├── pages/
-    │   └── index.astro     ← monta todas las secciones
+    │   ├── index.astro     ← monta todas las secciones
+    │   └── dossier/
+    │       ├── index.astro     ← /dossier (versión web)
+    │       └── imprimir.astro  ← /dossier/imprimir (A4 para el PDF)
     └── styles/
         └── global.css      ← colores, animaciones, utilidades
 ```
